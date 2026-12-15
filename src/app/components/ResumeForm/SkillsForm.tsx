@@ -7,7 +7,12 @@ import {
 import { FeaturedSkillInput } from "components/ResumeForm/Form/FeaturedSkillInput";
 import { BulletListIconButton } from "components/ResumeForm/Form/IconButton";
 import { useAppDispatch, useAppSelector } from "lib/redux/hooks";
-import { selectSkills, changeSkills } from "lib/redux/resumeSlice";
+import {
+  selectSkills,
+  changeSkills,
+  addFeaturedSkill,
+} from "lib/redux/resumeSlice";
+import { PlusSmallIcon } from "@heroicons/react/24/outline";
 import {
   selectShowBulletPoints,
   changeShowBulletPoints,
@@ -82,6 +87,19 @@ export const SkillsForm = () => {
             circleColor={themeColor}
           />
         ))}
+        <div className="col-span-full flex justify-end">
+          <button
+            type="button"
+            onClick={() => dispatch(addFeaturedSkill())}
+            className="flex items-center rounded-md bg-white py-2 pl-3 pr-4 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+          >
+            <PlusSmallIcon
+              className="-ml-0.5 mr-1.5 h-5 w-5 text-gray-400"
+              aria-hidden="true"
+            />
+            Add Featured Skill
+          </button>
+        </div>
       </div>
     </Form>
   );
