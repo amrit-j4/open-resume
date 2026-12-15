@@ -24,7 +24,7 @@ const ResumeLivePreviewInner = ({ resume, settings }: { resume: Resume; settings
   const [instance, update] = usePDF({ document });
 
   useEffect(() => {
-    const timer = setTimeout(update, REBUILD_DELAY_MS);
+    const timer = setTimeout(() => update(document), REBUILD_DELAY_MS);
     return () => clearTimeout(timer);
   }, [update, document]);
 

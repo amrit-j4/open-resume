@@ -5,6 +5,7 @@ import type {
   Resume,
   ResumeEducation,
   ResumeProfile,
+  ResumeCustomSection,
   ResumeProject,
   ResumeSkills,
   ResumeWorkExperience,
@@ -61,6 +62,13 @@ export const initialResumeState: Resume = {
   projects: [initialProject],
   skills: initialSkills,
   custom: initialCustom,
+  customSections: [],
+};
+
+export const initialCustomSection: ResumeCustomSection = {
+  heading: "NEW SECTION",
+  descriptions: [],
+  showBulletPoints: true,
 };
 
 // Keep the field & value type in sync with CreateHandleChangeArgsWithDescriptions (components\ResumeForm\types.ts)
@@ -141,6 +149,38 @@ export const resumeSlice = createSlice({
       const { value } = action.payload;
       draft.custom.descriptions = value;
     },
+    addCustomSection: (draft) => {
+      if (!draft.customSections) draft.customSections = [];
+      draft.customSections.push(structuredClone(initialCustomSection));
+    },
+    changeCustomSection: (
+      draft,
+      action: PayloadAction<
+        { idx: number } & (
+          | { field: "heading"; value: string }
+          | { field: "descriptions"; value: string[] }
+          | { field: "showBulletPoints"; value: boolean }
+        )
+      >
+    ) => {
+      const { idx, field, value } = action.payload;
+      const section = draft.customSections?.[idx];
+      if (section) (section as any)[field] = value;
+    },
+    moveCustomSection: (
+      draft,
+      action: PayloadAction<{ idx: number; direction: "up" | "down" }>
+    ) => {
+      const sections = draft.customSections;
+      if (!sections) return;
+      const { idx, direction } = action.payload;
+      const target = direction === "up" ? idx - 1 : idx + 1;
+      if (target < 0 || target >= sections.length) return;
+      [sections[idx], sections[target]] = [sections[target], sections[idx]];
+    },
+    deleteCustomSection: (draft, action: PayloadAction<{ idx: number }>) => {
+      draft.customSections?.splice(action.payload.idx, 1);
+    },
     addSectionInForm: (draft, action: PayloadAction<{ form: ShowForm }>) => {
       const { form } = action.payload;
       switch (form) {
@@ -207,6 +247,10 @@ export const {
   changeProjects,
   changeSkills,
   changeCustom,
+  addCustomSection,
+  changeCustomSection,
+  moveCustomSection,
+  deleteCustomSection,
   addSectionInForm,
   moveSectionInForm,
   deleteSectionInFormByIdx,
@@ -221,5 +265,8 @@ export const selectEducations = (state: RootState) => state.resume.educations;
 export const selectProjects = (state: RootState) => state.resume.projects;
 export const selectSkills = (state: RootState) => state.resume.skills;
 export const selectCustom = (state: RootState) => state.resume.custom;
+const NO_CUSTOM_SECTIONS: ResumeCustomSection[] = [];
+export const selectCustomSections = (state: RootState) =>
+  state.resume.customSections ?? NO_CUSTOM_SECTIONS;
 
 export default resumeSlice.reducer;

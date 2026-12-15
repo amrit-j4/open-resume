@@ -42,6 +42,13 @@ export interface ResumeCustom {
   descriptions: string[];
 }
 
+/** An extra, user-named section (e.g. "Certifications", "Languages") shown after the main custom section. */
+export interface ResumeCustomSection {
+  heading: string;
+  descriptions: string[];
+  showBulletPoints: boolean;
+}
+
 export interface Resume {
   profile: ResumeProfile;
   workExperiences: ResumeWorkExperience[];
@@ -49,6 +56,8 @@ export interface Resume {
   projects: ResumeProject[];
   skills: ResumeSkills;
   custom: ResumeCustom;
+  // Optional so resumes saved before this field existed still load.
+  customSections?: ResumeCustomSection[];
 }
 
 export type ResumeKey = keyof Resume;
