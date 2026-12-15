@@ -123,6 +123,8 @@ interface Resume {
   projects: { project: string; date: string; descriptions: string[] }[];
   skills: { featuredSkills: { skill: string; rating: number /* 1-5 */ }[]; descriptions: string[] };
   custom: { descriptions: string[] };   // certifications, awards, languages, volunteering, interests
+  // Optional. Extra sections the user adds in the builder, each with its own heading. The API never fills these in.
+  customSections?: { heading: string; descriptions: string[]; showBulletPoints: boolean }[];
 }
 ```
 
