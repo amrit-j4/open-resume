@@ -26,7 +26,7 @@ const ResumeViewer = ({
 
   // Regenerate the pdf whenever the resume or settings change
   useEffect(() => {
-    update();
+    update(document);
   }, [update, document]);
 
   return (
