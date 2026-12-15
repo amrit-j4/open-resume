@@ -134,6 +134,9 @@ export const resumeSlice = createSlice({
         featuredSkill.rating = rating;
       }
     },
+    addFeaturedSkill: (draft) => {
+      draft.skills.featuredSkills.push({ ...initialFeaturedSkill });
+    },
     changeCustom: (
       draft,
       action: PayloadAction<{ field: "descriptions"; value: string[] }>
@@ -206,6 +209,7 @@ export const {
   changeEducations,
   changeProjects,
   changeSkills,
+  addFeaturedSkill,
   changeCustom,
   addSectionInForm,
   moveSectionInForm,

@@ -20,38 +20,26 @@ export const ResumePDFSkills = ({
 }) => {
   const { descriptions, featuredSkills } = skills;
   const featuredSkillsWithText = featuredSkills.filter((item) => item.skill);
-  const featuredSkillsPair = [
-    [featuredSkillsWithText[0], featuredSkillsWithText[3]],
-    [featuredSkillsWithText[1], featuredSkillsWithText[4]],
-    [featuredSkillsWithText[2], featuredSkillsWithText[5]],
-  ];
 
   return (
     <ResumePDFSection themeColor={themeColor} heading={heading}>
       {featuredSkillsWithText.length > 0 && (
-        <View style={{ ...styles.flexRowBetween, marginTop: spacing["0.5"] }}>
-          {featuredSkillsPair.map((pair, idx) => (
-            <View
+        <View
+          style={{
+            ...styles.flexRow,
+            flexWrap: "wrap",
+            marginTop: spacing["0.5"],
+          }}
+        >
+          {/* Three per row, filled left to right, so any number of skills fits */}
+          {featuredSkillsWithText.map((featuredSkill, idx) => (
+            <ResumeFeaturedSkill
               key={idx}
-              style={{
-                ...styles.flexCol,
-              }}
-            >
-              {pair.map((featuredSkill, idx) => {
-                if (!featuredSkill) return null;
-                return (
-                  <ResumeFeaturedSkill
-                    key={idx}
-                    skill={featuredSkill.skill}
-                    rating={featuredSkill.rating}
-                    themeColor={themeColor}
-                    style={{
-                      justifyContent: "flex-end",
-                    }}
-                  />
-                );
-              })}
-            </View>
+              skill={featuredSkill.skill}
+              rating={featuredSkill.rating}
+              themeColor={themeColor}
+              style={{ width: "33.33%", paddingRight: spacing[2] }}
+            />
           ))}
         </View>
       )}
